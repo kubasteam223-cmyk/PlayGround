@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no" />
+  <title>Mini Clash</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="game-shell">
+    <header class="topbar">
+      <div class="brand"><span class="brand-crown">♛</span><span>MINI CLASH</span></div>
+      <div class="match-time" id="matchTime">1:30</div>
+      <button class="sound-button" id="soundBtn" aria-label="Toggle sound">🔊</button>
+    </header>
+
+    <section class="arena" id="arena">
+      <div class="side enemy-side">
+        <div class="tower enemy-tower left-tower"><span class="tower-crown">♛</span><div class="hp-track"><div class="hp-fill enemy-hp"></div></div></div>
+        <div class="tower enemy-tower king-tower"><span class="tower-crown">♛</span><b id="enemyHP">100</b><div class="hp-track"><div class="hp-fill enemy-hp" id="enemyKingFill"></div></div></div>
+        <div class="tower enemy-tower right-tower"><span class="tower-crown">♛</span><div class="hp-track"><div class="hp-fill enemy-hp"></div></div></div>
+      </div>
+
+      <div class="river"><span class="bridge bridge-left"></span><span class="bridge bridge-right"></span><i class="river-glint r1"></i><i class="river-glint r2"></i></div>
+
+      <div class="side player-side">
+        <div class="tower player-tower left-tower"><span class="tower-crown">♛</span><div class="hp-track"><div class="hp-fill player-hp"></div></div></div>
+        <div class="tower player-tower king-tower"><span class="tower-crown">♛</span><b id="playerHP">100</b><div class="hp-track"><div class="hp-fill player-hp" id="playerKingFill"></div></div></div>
+        <div class="tower player-tower right-tower"><span class="tower-crown">♛</span><div class="hp-track"><div class="hp-fill player-hp"></div></div></div>
+      </div>
+
+      <div class="lane-line"></div>
+      <div class="deploy-zone" id="deployZone"><span>Deploy here</span></div>
+      <div id="unitsLayer"></div>
+      <div class="projectiles" id="projectiles"></div>
+
+      <div class="end-screen" id="endScreen">
+        <div class="end-card">
+          <div class="end-crown" id="endCrown">♛</div>
+          <h1 id="endTitle">VICTORY!</h1>
+          <p id="endText">The enemy tower has fallen.</p>
+          <button id="restartBtn">Play again</button>
+        </div>
+      </div>
+    </section>
+
+    <footer class="hand-panel">
+      <div class="elixir-box"><div class="elixir-orb"><span id="elixirCount">5</span></div><div class="elixir-track"><div class="elixir-fill" id="elixirFill"></div></div></div>
+      <div class="cards" id="cards">
+        <button class="card" data-card="knight"><span class="cost">3</span><span class="portrait knight">♞</span><strong>Knight</strong></button>
+        <button class="card" data-card="archer"><span class="cost">2</span><span class="portrait archer">↟</span><strong>Archer</strong></button>
+        <button class="card" data-card="golem"><span class="cost">5</span><span class="portrait golem">◆</span><strong>Golem</strong></button>
+        <button class="card" data-card="wizard"><span class="cost">4</span><span class="portrait wizard">⚡</span><strong>Wizard</strong></button>
+      </div>
+      <button class="next-card" id="nextCard" aria-label="Next card"><span>Next</span><b>?</b></button>
+    </footer>
+  </main>
+  <script src="game.js"></script>
+</body>
+</html>
