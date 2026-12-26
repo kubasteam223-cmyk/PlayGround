@@ -85,7 +85,7 @@ function tick(now){
 
  for(const b of projectiles){
   b.life-=dt;const dx=b.tx-b.x,dy=b.ty-b.y,len=Math.hypot(dx,dy)||1;b.x+=dx/len*75*dt;b.y+=dy/len*75*dt;b.el.style.left=b.x+'%';b.el.style.top=b.y+'%';
-  if(b.life<=0){b.el.remove();const targets=units.filter(u=>u.team!==b.team&&Math.hypot(u.x-b.tx,(u.y-b.ty)*1.7)<12);if(targets[0]){targets[0].hp-=b.damage;targets[0].el.classList.add('hit');setTimeout(()=>targets[0].el?.classList.remove('hit'),180);}b.dead=true;}
+  if(b.life<=0){b.el.remove();const targets=units.filter(u=>u.team!==b.team&&u.hp>0&&Math.hypot(u.x-b.tx,(u.y-b.ty)*1.7)<12);if(targets[0]){targets[0].hp-=b.damage;targets[0].el.classList.add('hit');setTimeout(()=>targets[0].el?.classList.remove('hit'),180);}b.dead=true;}
  }
  projectiles=projectiles.filter(b=>!b.dead);
  damageTowers();requestAnimationFrame(tick);
@@ -107,9 +107,12 @@ document.getElementById('restartBtn').addEventListener('click',()=>location.relo
 document.getElementById('soundBtn').addEventListener('click',e=>{e.currentTarget.textContent=e.currentTarget.textContent==='🔊'?'🔇':'🔊';});
 document.getElementById('nextCard').addEventListener('click',()=>{
  if(!running)return;
- if(selected)selected.classList.remove('selected');
  const current=selected?cardEls.indexOf(selected):0;
  clearSelection();
- for(let i=1;i<=cardEls.length;i++){const el=cardEls[(current+i)%cardEls.length];const card=cards.find(c=>c.type===el.dataset.card);if(elixir>=card.cost){selectCard(el);break;}}
+ for(let i=1;i<=cardEls.length;i++){
+  const el=cardEls[(current+i)%cardEls.length];
+  const card=cards.find(c=>c.type===el.dataset.card);
+  if(elixir>=card.cost){selectCard(el);break;}
+ }
 });
 updateElixir();requestAnimationFrame(tick);
