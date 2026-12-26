@@ -31,6 +31,7 @@
 
       <div class="lane-line"></div>
       <div class="deploy-zone" id="deployZone"><span>Deploy here</span></div>
+      <div class="feedback" id="feedback"></div>
       <div id="unitsLayer"></div>
       <div class="projectiles" id="projectiles"></div>
 
@@ -52,7 +53,7 @@
         <button class="card" data-card="golem"><span class="cost">5</span><span class="portrait golem">◆</span><strong>Golem</strong></button>
         <button class="card" data-card="wizard"><span class="cost">4</span><span class="portrait wizard">⚡</span><strong>Wizard</strong></button>
       </div>
-      <button class="next-card" id="nextCard" aria-label="Next card"><span>Next</span><b>?</b></button>
+      <button class="next-card" id="nextCard" aria-label="Cycle cards"><span>Next</span><b id="nextGlyph">↻</b></button>
     </footer>
   </main>
   <script src="game.js"></script>
